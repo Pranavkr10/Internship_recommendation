@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Career Hub - Recommendation System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="{{ url_for('static', filename='tailwind_config.js') }}"></script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-100 min-h-screen">
+
+<header class="sticky top-0 z-50 glass-panel border-b border-sage/20 px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+        <div class="flex items-center gap-3">
+            <div class="bg-sage text-white p-1.5 rounded-lg flex items-center justify-center">
+                <span class="material-symbols-outlined">nature</span>
+            </div>
+            <h2 class="text-slate-900 dark:text-white text-lg font-bold tracking-tight">Career Hub</h2>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <button onclick="toggleChat()" class="p-2 rounded-xl hover:bg-sage/10 transition-colors">
+            <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">chat_bubble</span>
+        </button>
+        {% if logged_in %}
+        <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">{{ username }}</span>
+        <button onclick="handleLogout()" class="text-sm font-bold text-red-500 hover:text-red-600 bg-red-50 dark:bg-red-900/20 px-3 py-1.5 rounded-lg transition-colors">Sign Out</button>
+        {% else %}
+        <button onclick="toggleAuthModal()" class="bg-primary text-white px-4 py-2 rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg">login</span> Sign In
+        </button>
+        {% endif %}
+    </div>
+</header>
+
+<main class="flex h-[calc(100vh-65px)] overflow-hidden" id="app-main" {% if not logged_in %}style="display:none;"{% endif %}>
+    <section class="w-full md:w-[40%] border-r border-sage/10 flex flex-col overflow-y-auto bg-sage/5 dark:bg-slate-900/50">
+        <div class="px-8 pt-8 pb-4">
+            <p class="text-terracotta font-semibold text-sm uppercase tracking-wider mb-2">Welcome Back</p>
+            <h1 class="text-4xl font-black text-slate-900 dark:text-white leading-tight">Find Your Path</h1>
+        </div>
+
+        <div class="px-8 py-6">
+            <input type="file" id="resumeFile" accept=".pdf,.txt,.docx" hidden>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-8 border-2 border-dashed border-sage/30 flex flex-col items-center text-center gap-4 hover:border-sage transition-all group cursor-pointer" 
+                 onclick="document.getElementById('resumeFile').click()">
+                <div class="w-16 h-16 bg-cream rounded-full flex items-center justify-center text-sage mb-2 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-4xl">upload_file</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Upload your Resume</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Supports PDF, DOCX, and TXT files</p>
+                </div>
+                <button class="mt-4 bg-primary text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">add_circle</span> Choose File
+                </button>
+            </div>
+        </div>
+
+        <div id="results" class="px-8 py-4"></div>
+    </section>
+
+    <section class="flex-1 flex flex-col overflow-y-auto bg-background-light dark:bg-background-dark scroll-smooth">
+        <div class="p-8">
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-6">Recommendations</h2>
+            <div id="recommendation-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <p class="text-slate-500">Upload your resume to see personalized career paths.</p>
+            </div>
+
+            <!-- Career Readiness Dashboard (populated by JS after resume analysis) -->
+            <div id="readiness-dashboard" class="mt-8 hidden">
+              <h3 class="text-xl font-black text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">monitoring</span>
+                Career Readiness
+              </h3>
+              <div id="readiness-content"></div>
+            </div>
+
+            <div id="roadmap-container" class="mt-8 hidden">
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                Your Learning Roadmap 
+              </h3>
+              <div id="roadmap-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <aside id="chat-box-container" class="w-80 glass-panel border-l border-sage/20 flex flex-col h-full">
+        <div class="p-5 border-b border-sage/10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-xl">smart_toy</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Career Assistant</h4>
+            </div>
+            <button onclick="toggleChat()" class="text-slate-400 hover:text-slate-600">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm" id="chat-body">
+            <div class="flex flex-col gap-1 max-w-[90%]">
+                <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none border border-sage/10 shadow-sm">
+                    <p>Hi 👋 How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t border-sage/10">
+            <div class="bg-white dark:bg-slate-800 rounded-xl border border-sage/20 p-2 flex items-center gap-2">
+                <input id="chat-input" class="flex-1 border-none focus:ring-0 text-xs placeholder:text-slate-400 bg-transparent" placeholder="Type a message..." type="text"/>
+                <button onclick="sendMessage()" class="bg-primary text-white p-1.5 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">send</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+</main>
+
+<!-- Lock Screen (shown when not logged in) -->
+<div id="locked-screen" class="{% if logged_in %}hidden{% endif %} flex flex-col items-center justify-center h-[calc(100vh-65px)] text-center px-6">
+    <div class="mb-8">
+        <div class="w-24 h-24 bg-sage/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="material-symbols-outlined text-5xl text-sage">lock</span>
+        </div>
+        <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-3">Sign in to continue</h2>
+        <p class="text-slate-500 dark:text-slate-400 max-w-md mx-auto">Create an account or sign in to get personalized internship recommendations, resume analysis, and career guidance.</p>
+    </div>
+    <button onclick="toggleAuthModal()" class="bg-primary text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:scale-105 transition-all flex items-center gap-2 mx-auto">
+        <span class="material-symbols-outlined">login</span>
+        Sign In / Sign Up
+    </button>
+</div>
+
+<!-- Auth Modal -->
+<div id="auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleAuthModal()"></div>
+    <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+        <!-- Close button -->
+        <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 z-10">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        
+        <!-- Tabs -->
+        <div class="flex border-b border-sage/20">
+            <button id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-4 text-sm font-bold text-primary border-b-2 border-primary">Sign In</button>
+            <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-4 text-sm font-bold text-slate-400 border-b-2 border-transparent hover:text-slate-600">Sign Up</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signin-form" class="p-8 space-y-5" onsubmit="handleLogin(event)">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+                <input id="login-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-sage/30 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-cream/50 dark:bg-slate-700 dark:border-slate-600 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
+                <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-sage/30 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-cream/50 dark:bg-slate-700 dark:border-slate-600 text-sm">
+            </div>
+            <div id="login-error" class="hidden text-red-500 text-sm font-medium bg-red-50 dark:bg-red-900/20 px-4 py-2 rounded-lg"></div>
+            <button type="submit" id="login-btn" class="w-full bg-primary text-white py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg">login</span> Sign In
+            </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="p-8 space-y-5 hidden" onsubmit="handleSignup(event)">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Username</label>
+                <input id="signup-username" type="text" required minlength="3" placeholder="johndoe" class="w-full px-4 py-3 rounded-xl border border-sage/30 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-cream/50 dark:bg-slate-700 dark:border-slate-600 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+                <input id="signup-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-sage/30 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-cream/50 dark:bg-slate-700 dark:border-slate-600 text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
+                <input id="signup-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-sage/30 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-cream/50 dark:bg-slate-700 dark:border-slate-600 text-sm">
+            </div>
+            <div id="signup-error" class="hidden text-red-500 text-sm font-medium bg-red-50 dark:bg-red-900/20 px-4 py-2 rounded-lg"></div>
+            <div id="signup-success" class="hidden text-green-600 text-sm font-medium bg-green-50 dark:bg-green-900/20 px-4 py-2 rounded-lg"></div>
+            <button type="submit" id="signup-btn" class="w-full bg-primary text-white py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg">person_add</span> Create Account
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+<script src="{{ url_for('static', filename='upload.js') }}"></script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+<script src="{{ url_for('static', filename='toggle_chat.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+flask
+PyPDF2
+mysql-connector-python
+torch
+sentence-transformers
+scikit-learn
+nltk
+pandas
+numpy
+joblib
+python-dotenv
+rapidfuzz
+requests

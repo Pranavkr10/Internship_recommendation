@@ -1,0 +1,145 @@
+{
+  "data science": {
+    "aliases": ["data analyst", "data engineer", "analytics", "business analyst", "bi analyst"],
+    "required_skills": [
+      "python", "sql", "pandas", "numpy", "statistics",
+      "data visualization", "matplotlib", "excel"
+    ],
+    "nice_to_have": [
+      "tableau", "power bi", "spark", "hadoop", "r",
+      "seaborn", "scikit-learn", "jupyter", "airflow", "dbt"
+    ],
+    "expected_projects": [
+      "exploratory data analysis",
+      "dashboard",
+      "data pipeline",
+      "prediction model",
+      "visualization",
+      "web scraping",
+      "etl"
+    ],
+    "expected_experience": ["internship", "research", "freelance", "kaggle", "competition"],
+    "certifications": ["google data analytics", "ibm data science", "aws data analytics"],
+    "soft_skills": ["communication", "storytelling", "problem solving", "critical thinking"],
+    "project_complexity_keywords": {
+      "high": ["pipeline", "real-time", "dashboard", "ml model", "api", "cloud", "etl", "streaming", "deployment"],
+      "medium": ["analysis", "visualization", "scraping", "eda", "regression", "classification", "reporting"],
+      "low": ["calculator", "converter", "basic", "tutorial", "hello world", "todo"]
+    }
+  },
+
+  "machine learning": {
+    "aliases": ["ml engineer", "ai engineer", "deep learning", "computer vision", "nlp", "artificial intelligence"],
+    "required_skills": [
+      "python", "scikit-learn", "tensorflow", "pytorch",
+      "numpy", "pandas", "machine learning", "deep learning"
+    ],
+    "nice_to_have": [
+      "docker", "aws", "mlops", "kubernetes", "flask",
+      "fastapi", "opencv", "huggingface", "wandb", "git"
+    ],
+    "expected_projects": [
+      "classification",
+      "regression",
+      "nlp",
+      "computer vision",
+      "recommendation system",
+      "model deployment",
+      "neural network"
+    ],
+    "expected_experience": ["internship", "research", "open source", "kaggle", "paper", "competition"],
+    "certifications": ["andrew ng ml", "deep learning specialization", "tensorflow developer", "aws ml specialty"],
+    "soft_skills": ["problem solving", "research", "communication", "critical thinking"],
+    "project_complexity_keywords": {
+      "high": ["real-time", "deployment", "production", "api", "docker", "cloud", "transfer learning", "fine-tuning", "gan", "transformer"],
+      "medium": ["classification", "regression", "cnn", "rnn", "lstm", "nlp", "object detection", "sentiment"],
+      "low": ["linear regression", "basic", "tutorial", "iris", "mnist", "hello world"]
+    }
+  },
+
+  "web development": {
+    "aliases": ["frontend", "backend", "full stack", "fullstack", "web developer", "software engineer"],
+    "required_skills": [
+      "html", "css", "javascript", "react", "node.js",
+      "git", "sql", "api"
+    ],
+    "nice_to_have": [
+      "typescript", "next.js", "express", "mongodb", "postgresql",
+      "docker", "redis", "graphql", "tailwind", "aws"
+    ],
+    "expected_projects": [
+      "full stack application",
+      "rest api",
+      "authentication system",
+      "e-commerce",
+      "responsive website",
+      "database design",
+      "deployment"
+    ],
+    "expected_experience": ["internship", "freelance", "open source", "client project", "hackathon"],
+    "certifications": ["meta frontend", "aws cloud practitioner", "full stack open"],
+    "soft_skills": ["teamwork", "communication", "problem solving", "time management"],
+    "project_complexity_keywords": {
+      "high": ["full stack", "authentication", "payment", "real-time", "websocket", "ci/cd", "microservice", "docker", "deployment", "production"],
+      "medium": ["crud", "rest api", "database", "responsive", "react app", "dashboard", "blog"],
+      "low": ["static page", "landing page", "calculator", "todo", "basic", "tutorial"]
+    }
+  },
+
+  "cybersecurity": {
+    "aliases": ["security analyst", "pentester", "penetration testing", "soc analyst", "information security", "ethical hacker"],
+    "required_skills": [
+      "networking", "linux", "python", "security",
+      "firewalls", "tcp/ip", "wireshark", "nmap"
+    ],
+    "nice_to_have": [
+      "metasploit", "burp suite", "kali linux", "bash",
+      "splunk", "siem", "cryptography", "reverse engineering",
+      "aws security", "compliance"
+    ],
+    "expected_projects": [
+      "penetration testing",
+      "vulnerability assessment",
+      "ctf",
+      "security audit",
+      "network analysis",
+      "incident response",
+      "malware analysis"
+    ],
+    "expected_experience": ["internship", "ctf competition", "bug bounty", "certification", "lab work"],
+    "certifications": ["comptia security+", "ceh", "oscp", "cissp", "aws security"],
+    "soft_skills": ["analytical thinking", "attention to detail", "communication", "problem solving"],
+    "project_complexity_keywords": {
+      "high": ["penetration test", "exploit", "reverse engineering", "malware", "incident response", "siem", "forensics"],
+      "medium": ["vulnerability scan", "network analysis", "ctf", "firewall config", "audit", "monitoring"],
+      "low": ["basic scan", "password", "tutorial", "lab exercise"]
+    }
+  },
+
+  "general": {
+    "aliases": ["software engineer", "developer", "programmer", "software developer", "sde"],
+    "required_skills": [
+      "programming", "algorithms", "data structures", "git",
+      "problem solving", "sql", "api"
+    ],
+    "nice_to_have": [
+      "docker", "cloud", "testing", "ci/cd", "agile",
+      "system design", "linux", "clean code"
+    ],
+    "expected_projects": [
+      "web application",
+      "cli tool",
+      "api",
+      "database application",
+      "open source contribution"
+    ],
+    "expected_experience": ["internship", "freelance", "open source", "hackathon", "competitive programming"],
+    "certifications": ["aws cloud practitioner", "google it support"],
+    "soft_skills": ["communication", "teamwork", "problem solving", "adaptability", "time management"],
+    "project_complexity_keywords": {
+      "high": ["full stack", "deployment", "production", "api", "cloud", "microservice", "distributed"],
+      "medium": ["crud", "database", "automation", "scraping", "testing", "documentation"],
+      "low": ["calculator", "converter", "hello world", "basic", "tutorial", "todo"]
+    }
+  }
+}
